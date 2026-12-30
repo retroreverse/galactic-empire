@@ -1,0 +1,13 @@
+p:\bc3\lib\c0phdll p:\bc3\lib\fpdmy +
+GEMAIN +
+GEFUNCS +
+GECMDS +
+GECYBS +
+GEDROIDS +
+GEPLANET +
+GELIB +
+SECURE
+MBMGEMP.DLL
+MBMGEMP.MAP
+p:\bc3\lib\phapi k:\dlib\galimp k:\dlib\msgimp k:\dlib\gsblimp b:\lib\mathh /Twd /s /n
+k:\dlib\mathdef
