@@ -28,11 +28,11 @@ python3 build.py --target utils  # support utilities only
 
 Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
 
-## Known Original Bugs & DOS/NT Divergences (For Future Light-Patch Pass)
+## Known Original Bugs & DOS/NT Notes
 
-> Kept verbatim in this repository to preserve byte-exactness (`cmp -s` exit 0). Planned for cleanup in a future light-patch branch.
+> Preserved verbatim to maintain byte-exactness (`cmp -s` exit 0) against the original binary.
 
-- **Obsidian DOS vs. NT Audit Findings (P0/P1/P2):**
+- **DOS vs. NT Audit Notes:**
   - **Elwynor 3.4 regressions (`GE-OB4`/`05`/`11`/`16`):** NT 3.4 has cash wrap and signed purchase comparison; Cybertron setup defect hangs DOS channel & terminates NT host; 3.4 DOS build hangs stock host at load.
   - **Layout:** Mail, planet, ship, and player DB layouts differ between 3.2e DOS and 3.4 NT.
 - **Upstream GitHub Release:** `main` is based directly on [`bsimser/ge`](https://github.com/bsimser/ge) (MIT License); byte-exact 3.2e baseline preserved on branch `byte-exact` (tag `byte-exact-3.2e`).
