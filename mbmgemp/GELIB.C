@@ -78,7 +78,9 @@ void c4angle()
 
 {
 
+#ifndef GCWINNT
 extern BTVFILE *accbb;
+#endif
 char  nm1[7] = {"XGrlep"};
 char  nm2[UIDSIZ];      /*BJ CHANGED TO REFLECT UIDSIZ */
 static int hap;

@@ -28,25 +28,42 @@ Unified MajorBBS / Worldgroup source repository (DOS + NT + support utilities).
 |---|---|
 | **Module / Game** | Galactic Empire (Official Open-Source, MIT License) |
 | **DLL / Binary ID(s)** | `MBMGEMP.DLL` |
-| **Version(s)** | 3.2e (DOS) |
+| **Version(s)** | 3.2e (DOS), 3.2e-NT (Worldgroup 3.x NT port) |
 | **DOS Platform** | Yes (BC++ 3.1 NE16) |
-| **NT Platform** | No |
+| **NT Platform** | Yes (BC++ 5.0 Win32 PE32, `nt/build.py` + `nt/BUILD.BAT`) |
 | **DOS Byte-Exact** | Whole-DLL Exact (`--author-asm` with author's 8 inline asm lines in `SECURE.C`, `cmp -s` exit 0) |
-| **NT Byte-Exact** | N/A |
+| **NT Byte-Exact** | N/A (new Worldgroup 3.x NT port from official MIT source) |
 | **Humanization** | Official Source (no humanization needed) |
-| **Source Unification** | `main` based directly on official [`bsimser/ge`](https://github.com/bsimser/ge) (MIT License); byte-exact 3.2e DOS build preserved on branch/tag `byte-exact` / `byte-exact-3.2e` |
+| **Source Unification** | `main` based directly on official [`bsimser/ge`](https://github.com/bsimser/ge) (MIT License); byte-exact 3.2e DOS build preserved on branch/tag `byte-exact` / `byte-exact-3.2e`; Worldgroup 3.x NT port in `nt/` |
 | **Support Utilities** | None |
 
 ## Build & Verification
 
+### Worldgroup 3.x NT (`MBMGEMP.DLL` + `.MCV` catalogs)
+
+Cross-platform build (Linux + Wine + Borland C++ 5.0 + Worldgroup 3.x NT SDK):
 ```bash
-the `byte-exact` branch build harness                 # build & verify all targets (DOS, NT, utils)
-the `byte-exact` branch build harness --target dos    # DOS only (or BUILD_TARGET=dos)
-the `byte-exact` branch build harness --target nt     # NT only  (or BUILD_TARGET=nt)
-the `byte-exact` branch build harness --target utils  # support utilities only
+RETRO_WORKSPACE=/path/to/workspace python3 nt/build.py
+```
+Environment variables (optional overrides): `BC5`, `WG3_INC`, `WG3_LIB`, `WGSMSX`.
+
+Native Windows build (Borland C++ 5.0 + Worldgroup 3.x NT SDK):
+```bat
+cd nt
+set BC5=C:\BC5
+set WGDEV=C:\WGDEV
+BUILD.BAT
 ```
 
-Original per-target handoff and recovery notes are preserved in `dos/`, `nt/`, `utils/`, or `docs/`.
+### Worldgroup 3.x NT Port Notes
+
+- **Btrieve on-disk layout parity:** All on-disk Btrieve record and key structures (`WARUSR`, `WARSHP`, `GALSECT`, `GALPLNT`, `GALWORM`, `PKEY`, `SHPKEY`, `struct message`) use explicit 16-bit integer widths (`GE_INT16`/`GE_UINT16`) and 1-byte packing (`#pragma option -a1`) on `GCWINNT`, verified by compile-time `sizeof`/`offsetof` checks in `nt/wg3_compat.c` against the original `MBMGE*.DAT` headers.
+- **256-line & flat-memory safety:** Replaced 16-bit Phar Lap `pltile`/`MK_FP` tiled selector arithmetic (`warusroff`/`warshpoff`) with flat `alcmem()` arrays, replaced direct `user[n]` array indexing with `usroff(n)->`, and enlarged `update_scantab`'s `lettab` buffer to 512 entries.
+- **Worldgroup 3.x APIs:** `nt/wg3_compat.c` maps MajorBBS 6.2 Btrieve calls to DFA (`dfa*`), bridges `sendmsg()` to `GALME.DLL` (`gmeSendMsg`), and provides an open-source MIT `sec_opnbtv()` wrapper (replacing 16-bit DOS `INT 0x7B` `SECURE.C`).
+
+### DOS 3.2e Byte-Exact Build
+
+The byte-exact 3.2e DOS build is preserved on branch `byte-exact` (tag `byte-exact-3.2e`).
 
 ## Known Original Bugs & DOS/NT Notes
 

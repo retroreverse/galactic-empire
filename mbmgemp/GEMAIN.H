@@ -257,6 +257,15 @@
 #define byte unsigned char
 #endif
 
+#ifdef GCWINNT
+typedef short GE_INT16;
+typedef unsigned short GE_UINT16;
+#pragma option -a1
+#else
+typedef int GE_INT16;
+typedef unsigned int GE_UINT16;
+#endif
+
 #define COORD struct _coord
 extern
 COORD {
@@ -267,21 +276,21 @@ COORD {
 #define MINE struct _mine
 MINE            {
 			byte            channel;
-			unsigned timer;
+			GE_UINT16 timer;
 			COORD   coord;
 			};
 
 #define MISSILE struct _missile
 MISSILE         {
 			unsigned char channel;
-			unsigned distance;
-			unsigned energy;
+			GE_UINT16 distance;
+			GE_UINT16 energy;
 			};
 
 #define TORPEDO struct _torpedo
 TORPEDO {
 			unsigned char channel;
-			unsigned distance;
+			GE_UINT16 distance;
 			};
 
 
@@ -293,11 +302,11 @@ WARUSR {                           /* user data blocks                       */
 		char				userid[UIDSIZ];     /* userid of player                       */
 		unsigned long	score;              /*   Your score               31     */
 		char				waste[40];
-		unsigned			noships;            /*   Number of ships                      */
-		int				topshipno;          /*   Top ship number used                 */
-		int				kills;              /*   No kills                             */
-		unsigned			rospos;
-		int				planets;            /*   Planets owned                        */
+		GE_UINT16			noships;            /*   Number of ships                      */
+		GE_INT16				topshipno;          /*   Top ship number used                 */
+		GE_INT16				kills;              /*   No kills                             */
+		GE_UINT16			rospos;
+		GE_INT16				planets;            /*   Planets owned                        */
 		unsigned long	cash;               /*   cash on hand                         */
 		unsigned long 	debt;               /*   I owe, I owe, its off to work I go   */
 		unsigned long	plscore;
@@ -315,10 +324,10 @@ extern
 
 WARSHP {                        /* user data blocks         */
 		char            userid[UIDSIZ];     /* userid of player                          */
-		int             shipno;             /*   Ship id number                          */
+		GE_INT16             shipno;             /*   Ship id number                          */
 		char            shipname[35];       /*   Ship name                               */
 /*32*/
-		int     shpclass;           /*   Ship Class   display                    */
+		GE_INT16     shpclass;           /*   Ship Class   display                    */
 		double  heading;            /*   Heading of this ship                    */
 /*42*/
 		double  head2b;             /*   direction rotating to                   */
@@ -336,38 +345,38 @@ WARSHP {                        /* user data blocks         */
 		double  phasr;              /*   Phasor strength (0 - 100%)              */
 /*110*/
 		byte            phasrtype;          /*   Type of Phasor system                   */
-		int     kills;              /*   No kills                                */
-		int     lastfired;          /*   usernumber of last user to fire on you  */
+		GE_INT16     kills;              /*   No kills                                */
+		GE_INT16     lastfired;          /*   usernumber of last user to fire on you  */
 		byte            shieldtype;         /*   shield type                             */
 		byte            shieldstat;         /*   shield status (supposed to be up/dn)    */
-		int             shield;             /*   shield charge                           */
-		int     cloak;              /*   cloak flag  -1 = up 0 = down + = time   */
-		int     degrees;            /*   work fields for calculating degrees     */
+		GE_INT16             shield;             /*   shield charge                           */
+		GE_INT16     cloak;              /*   cloak flag  -1 = up 0 = down + = time   */
+		GE_INT16     degrees;            /*   work fields for calculating degrees     */
 /*123*/
-		int     percent;            /*   Work field for calculating percentages  */
-		int     tactical;           /*   Tactical Display damage indicator       */
-		int     helm;               /*   Helm Control damage indicator           */
-		int     train;              /*   Training screen counter                 */
-		int             where;              /*   Hyperspace flag                         */
+		GE_INT16     percent;            /*   Work field for calculating percentages  */
+		GE_INT16     tactical;           /*   Tactical Display damage indicator       */
+		GE_INT16     helm;               /*   Helm Control damage indicator           */
+		GE_INT16     train;              /*   Training screen counter                 */
+		GE_INT16             where;              /*   Hyperspace flag                         */
 /*133*/
 		TORPEDO         ltorps[MAXTORPS];  /*   Locked on torpedoes                     */
 /*142*/
 		MISSILE         lmissl[MAXMISSL];   /*   Locked on missiles                       */
 /*157*/
-		unsigned        decout[MAXDECOY]; /*   decoys out                              */
+		GE_UINT16        decout[MAXDECOY]; /*   decoys out                              */
 /*177*/
-		unsigned        jammer;          /*   supper time?                            */
-		unsigned        freq[3];          /*   sub space, hyper space, planetary       */
+		GE_UINT16        jammer;          /*   supper time?                            */
+		GE_UINT16        freq[3];          /*   sub space, hyper space, planetary       */
 /*185*/
 		unsigned long   items[NUMITEMS]; /*   all the items                           */
 /*237*/
-		unsigned        titem;           /*   establishing a colony mode temp item    */
-		unsigned hostile;         /*   being hostile flag                      */
-		unsigned cantexit;        /*   cannot exit counter                     */
-		unsigned repair;          /*   repairs underway flag                   */
-		unsigned hypha;           /*   hyper-phasers cooling flag              */
+		GE_UINT16        titem;           /*   establishing a colony mode temp item    */
+		GE_UINT16 hostile;         /*   being hostile flag                      */
+		GE_UINT16 cantexit;        /*   cannot exit counter                     */
+		GE_UINT16 repair;          /*   repairs underway flag                   */
+		GE_UINT16 hypha;           /*   hyper-phasers cooling flag              */
 /*247*/
-		unsigned firecntl;        /*   fire-control damage flag                */
+		GE_UINT16 firecntl;        /*   fire-control damage flag                */
 		byte            destruct;        /*   self destruct countdown                 */
 		byte            status;          /*   Status of this record                   */
 		byte            cybmine;         /*   I have found me a ship to seek          */
@@ -376,9 +385,9 @@ WARSHP {                        /* user data blocks         */
 		byte            tick;            /* Ship Ticker */
 		byte            emulate;         /* permits cybertron emulation */
 		byte            minesnear;       /* set when mines are near */
-		int             lock;            /* set to the ship we are locked onto*/
+		GE_INT16             lock;            /* set to the ship we are locked onto*/
 		byte            holdcourse;      /* Hold course ticker */
-		int		topspeed;
+		GE_INT16		topspeed;
 		byte		warncntr;
 /*256 ---------------------v  */
 		char    filler[512-266-UIDSIZ]; /*   fill to 512 BJ added 20 for name   */
@@ -395,17 +404,17 @@ WARSHP {                        /* user data blocks         */
 extern
 ITEM    {
 	unsigned long	qty;                            /* quantity on hand                                                     */
-	unsigned			rate;                                           /* rate of manufacture                                          */
+	GE_UINT16			rate;                                           /* rate of manufacture                                          */
 	char				sell;                                           /* sell to allies?                                                      */
-	unsigned			reserve;                                        /* qty to reserve                                                       */
-	unsigned			markup2a;                               /* mark up to allies                                                    */
+	GE_UINT16			reserve;                                        /* qty to reserve                                                       */
+	GE_UINT16			markup2a;                               /* mark up to allies                                                    */
 	unsigned	long	sold2a;                    /* # sold to allies                                                     */
 	};
 
 #define PLNTCOORD struct _plntcoord
 extern
 PLNTCOORD {
-	int     type;                  /* planet type */
+	GE_INT16     type;                  /* planet type */
 	COORD coord;                 /* location */
 };
 
@@ -422,12 +431,12 @@ PLANETAB {
 
 extern
 GALSECT {                /* star system data record               */
-	int             xsect;                                  /* sector x coord                       */
-	int             ysect;                                  /* sector y coord                       */
-	int             plnum;                                  /* always 0 */
-	int             type;                /* type of sector */
+	GE_INT16             xsect;                                  /* sector x coord                       */
+	GE_INT16             ysect;                                  /* sector y coord                       */
+	GE_INT16             plnum;                                  /* always 0 */
+	GE_INT16             type;                /* type of sector */
 
-	int             numplan;             /* number of planetary objects */
+	GE_INT16             numplan;             /* number of planetary objects */
 	PLNTCOORD       ptab[MAXPLANETS];
 	char            filler[512-10-(sizeof(PLNTCOORD)*MAXPLANETS)];          /* fill to 250*/
 };
@@ -436,10 +445,10 @@ GALSECT {                /* star system data record               */
 
 extern
 GALPLNT {                /* star system data record               */
-	int 	xsect;                                  /* sector x coord                       */
-	int	ysect;                                  /* sector y coord                       */
-	int	plnum;               /* planet number */
-	int	type;                /* type of sector */
+	GE_INT16 	xsect;                                  /* sector x coord                       */
+	GE_INT16	ysect;                                  /* sector y coord                       */
+	GE_INT16	plnum;               /* planet number */
+	GE_INT16	type;                /* type of sector */
 	COORD	coord;
 	char	userid[UIDSIZ];
 	char	name[20];
@@ -448,14 +457,14 @@ GALPLNT {                /* star system data record               */
 	unsigned	long cash;                                           /* cash on hand                                                         */
 	unsigned long	debt;                /* amount you owe                      */
 	unsigned long	tax;                 /* amount of tax collected             */
-	int	taxrate;             /* rate to tax population              */
+	GE_INT16	taxrate;             /* rate to tax population              */
 	char	warnings;            /* warnings to intruders               */
 	char	password[10];                   /* password for alliance               */
 	char	lastattack[UIDSIZ];     /* userid of last attacker             */
 	ITEM	items[NUMITEMS]; /* 195 */
 	char	beacon[BEACONMSGSZ];
 	char	spyowner[UIDSIZ];
-	int	technology;
+	GE_INT16	technology;
 	unsigned long	teamcode;
 	char	filler[512-182-(UIDSIZ*2)-(sizeof(ITEM)*NUMITEMS)];         
 
@@ -465,12 +474,12 @@ GALPLNT {                /* star system data record               */
 
 extern
 GALWORM {                /* star system data record               */
-	int		xsect;                                  /* sector x coord                       */
-	int		ysect;                                  /* sector y coord                       */
-	int		plnum;               /* planet number */
-	int		type;                /* type of sector */
+	GE_INT16		xsect;                                  /* sector x coord                       */
+	GE_INT16		ysect;                                  /* sector y coord                       */
+	GE_INT16		plnum;               /* planet number */
+	GE_INT16		type;                /* type of sector */
 	COORD		coord;
-	int		visible;             /* is the wormhole visible flag */
+	GE_INT16		visible;             /* is the wormhole visible flag */
 	COORD		destination;
 	char		name[20];
 	char		filler[512-30-(sizeof(COORD)*2)];         /* fill to 250*/
@@ -481,9 +490,9 @@ GALWORM {                /* star system data record               */
 
 extern
 PKEY {                /* star system data record key   */
-	int             xsect;                                  /* sector x coord                       */
-	int             ysect;                                  /* sector y coord                       */
-	int             plnum;                                  /* always 0 */
+	GE_INT16             xsect;                                  /* sector x coord                       */
+	GE_INT16             ysect;                                  /* sector y coord                       */
+	GE_INT16             plnum;                                  /* always 0 */
 };
 
 #define WORMTAB	struct _wormtab
@@ -500,7 +509,7 @@ WORMTAB	{
 extern
 MAILKEY {
 	  char	userid[UIDSIZ];
-	  int		class;
+	  GE_INT16		class;
 	  long	msgno;	
 		};
 
@@ -509,17 +518,17 @@ MAILKEY {
 extern
 MAIL    {
 	char            userid[UIDSIZ];
-	int             class;
-	int             type;
-	int             stamp;
+	GE_INT16             class;
+	GE_INT16             type;
+	GE_INT16             stamp;
 	char            dtime[20];
 	char            topic[30];
 	char            string1[80];
 	char            name1[25];
 	char            name2[25];
-	int             int1;
-	int             int2;
-	int             int3;
+	GE_INT16             int1;
+	GE_INT16             int2;
+	GE_INT16             int3;
 	long            long1;
 	long            long2;
 	long            long3;
@@ -530,14 +539,14 @@ MAIL    {
 extern
 MAILSTAT	{
 	char            userid[UIDSIZ];
-	int             class;
-	int             type;
-	int             stamp;
+	GE_INT16             class;
+	GE_INT16             type;
+	GE_INT16             stamp;
 	char            dtime[20];
 	char            topic[30];
 	char            name1[25];
-	int             int1;
-	int             int2;
+	GE_INT16             int1;
+	GE_INT16             int2;
 	unsigned long            cash;                /* cash on hand                  */
 	unsigned long            debt;                /* amount you owe                      */
 	unsigned long            tax;                 /* amount of tax collected             */
@@ -552,8 +561,12 @@ MAILSTAT	{
 extern
 SHPKEY {
 	  char               userid[UIDSIZ];
-	  int                        shipno;
+	  GE_INT16                        shipno;
 		};
+
+#ifdef GCWINNT
+#pragma option -a.
+#endif
 
 #define SHIP    struct _ship
 
@@ -685,5 +698,9 @@ struct secure {
 extern struct secure *secure;
 struct btvblk *sec_opnbtv(char *datfilnam,int sizostruct,char *seed, int regnum,char *key, int method);
 
+#ifdef GCWINNT
+#define FUNC
+#else
 #define FUNC _export
+#endif
 

@@ -57,8 +57,12 @@ extern  BTVFILE	*gebb1,  /* GEship.dat   */
 						*gebb4,  /* GEmail.dat   */
 						*gebb5;  /* GEuser.dat   */
 
+#ifdef GCWINNT
+extern  HMCVFILE	gemb, gehlpmb, geshmb;
+#else
 extern  FILE		*gemb, *gehlpmb, *geshmb;
 extern  FILE		*opnmsg();
+#endif
 
 extern  int			numwar;                 /* number of users in game  */
 

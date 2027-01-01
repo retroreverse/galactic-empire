@@ -2790,20 +2790,24 @@ int     i,j;
 WARSHP  *wptr;
 SCANTAB tmp;
 
+#ifdef GCWINNT
+char	lettab[512];
+#else
 char	lettab[300];
+#endif
 
 /* clear the letter table 
 for (i=0;i<300;++i)
 	lettab[i]=0;
 */
 
-setmem(&lettab[0],sizeof(char)*300,0);
+setmem(&lettab[0],sizeof(lettab),0);
 
 /* save off the old letters */
 for (i=0;i<NOSCANTAB;++i)
 	{
 	j = scantab[usrn].ship[i].shipno;
-	if (j>= 0 && j < 300)
+	if (j>= 0 && j < (int)sizeof(lettab))
 		{
 		lettab[j] = scantab[usrn].ship[i].letter;
 		}
@@ -3961,7 +3965,11 @@ if (instat(plptr->userid,gestt) && othusp->substt >= FIGHTSUB)
 	clrprf();
 	}
 else
+#ifdef GCWINNT
+if (onsys(plptr->userid) && usroff(othusn)->state != fse_state)
+#else
 if (onsys(plptr->userid) && user[othusn].state != fse_state)
+#endif
 	{
 	prfmsg(ATTACK6A);
 	injoth();

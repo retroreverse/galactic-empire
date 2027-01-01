@@ -131,7 +131,11 @@ BTVFILE         *gebb1,  /* GEship.dat   */
 			*gebb4,  /* GEmail.dat   */
 			*gebb5;  /* GEuser.dat   */
 
+#ifdef GCWINNT
+HMCVFILE gemb, gehlpmb, geshmb;
+#else
 FILE *gemb, *gehlpmb, *geshmb;
+#endif
 
 
 
@@ -697,9 +701,12 @@ gehlpmb =opnmsg(GEHELP);
 nships = nterms + numships;
 
 /* allocate memory for user data table */
-
+#ifdef GCWINNT
+warusr = (WARUSR *)alcmem((long)nships * sizeof(WARUSR));
+#else
 warusr_ecl=pltile(nships*(long)sizeof(WARUSR),0,sizeof(WARUSR),sizeof(WARUSR));
 warusr=MK_FP(warusr_ecl,0);
+#endif
 
 for (j=0 ; j < nships ; j++) 
 	{
@@ -708,8 +715,12 @@ for (j=0 ; j < nships ; j++)
 geshocst(1,spr("GE:INF:User Mem: %ld",nships*sizeof(WARUSR)));
 
 /* allocate memory for ship data table */
+#ifdef GCWINNT
+warshp = (WARSHP *)alcmem((long)nships * sizeof(WARSHP));
+#else
 warshp_ecl=pltile(nships*(long)sizeof(WARSHP),0,sizeof(WARSHP),sizeof(WARSHP));
 warshp=MK_FP(warshp_ecl,0);
+#endif
 
 for (j=0 ; j < nships ; j++) 
 	{
@@ -2552,7 +2563,11 @@ int	shpno;
 /* added 12/17/91 as a safty check */
 if (shpno >= 0 && shpno < nterms)
 	{
+#ifdef GCWINNT
+	if (usroff(shpno)->state == gestt)
+#else
 	if (user[shpno].state == gestt)
+#endif
 		{
 		if (class == ALWAYS)
 			{
@@ -2657,7 +2672,11 @@ if (shpno >= nships || shpno < 0)
 	return(FALSE);
 
 if (shpno < nterms)
+#ifdef GCWINNT
+	if (usroff(shpno)->state == gestt && usroff(shpno)->substt >= FIGHTSUB)
+#else
 	if (user[shpno].state == gestt && user[shpno].substt >= FIGHTSUB)
+#endif
 		return(TRUE);
 
 if (shpno >= nterms && warshpoff(shpno)->status == GESTAT_AUTO)

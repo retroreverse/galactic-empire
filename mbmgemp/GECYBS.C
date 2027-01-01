@@ -240,9 +240,15 @@ if (ptr->jammer == 0)
 		{
 		wptr=warshpoff(zothusn);
 		/* if not me, and playing, and not cyborg, go getem */
+#ifdef GCWINNT
+		if (usroff(zothusn)->state == gestt 
+			&& usroff(zothusn)->substt >= FIGHTSUB
+			&& wptr->cloak != 10)
+#else
 		if (user[zothusn].state == gestt 
 			&& user[zothusn].substt >= FIGHTSUB
 			&& wptr->cloak != 10)
+#endif
 			{
 
 			ddist = cdistance(&ptr->coord,&wptr->coord);

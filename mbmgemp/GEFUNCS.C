@@ -999,7 +999,11 @@ if (ptr->damage >= 100.0)
 	if (ptr->status == GESTAT_USER || ptr->emulate == 1)
 		{
 /*		user[usrn].state = 0;*/
+#ifdef GCWINNT
+		usroff(usrn)->substt = 0;
+#else
 		user[usrn].substt = 0;
+#endif
 		--numwar;
 		ptr->where = -1;
 		}
@@ -2638,7 +2642,11 @@ return;
 WARUSR	* FUNC warusroff(int	usrn)
 {
 if(usrn >= 0 && usrn < nships)
+#ifdef GCWINNT
+	return(&warusr[usrn]);
+#else
 	return((WARUSR *)((long)(warusr_ecl+(usrn<<3))<<16));
+#endif
 else
 	{
 	geshocst(0,spr("GE:WARUSROFF:bad usrn [%d]",usrn));
@@ -2649,7 +2657,11 @@ else
 WARSHP	* FUNC warshpoff(int usrn)
 {
 if(usrn >= 0 && usrn < nships)
+#ifdef GCWINNT
+	return(&warshp[usrn]);
+#else
 	return((WARSHP *)((long)(warshp_ecl+(usrn<<3))<<16));
+#endif
 else
 	{
 	geshocst(0,"GE:BAD WARSHPOFF CALL");
